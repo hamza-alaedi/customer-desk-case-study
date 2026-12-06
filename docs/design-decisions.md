@@ -8,10 +8,10 @@ had counted 227 deals as won with no contract behind them.
 **Cost.** Outcomes wait for the ERP; a late ERP means more "pending", not fewer.
 
 ## 2. Pending is an answer
-**Decision.** A deal is "lost" only when the ERP is known to be fresh past the settlement window. Otherwise it is
-"pending".
-**Why.** When a data feed is late, "no contract yet" is not "no rental". Calling it lost would blame salespeople for a
-data gap.
+**Decision.** An enquiry is settled as "not rented" only when the contract data is known to be fresh past the
+settlement window. Otherwise it is "pending".
+**Why.** When a data feed is late, "no contract yet" is not "no rental". Labelling it as not rented would teach a
+model a data gap as if it were a customer decision.
 
 ## 3. Proof travels with every number
 **Decision.** The API returns every figure as a metric: value, source, as-of time, coverage, and sample deal ids.
@@ -25,9 +25,9 @@ audited and never silently changes the outcome.
 must be traceable.
 
 ## 5. AI last, on verified ground
-**Decision.** Lead levels and outcomes use no AI. AI explains (loss reasons, objections, coaching) only on top of
-settled deals, and was switched off while the settlement rules were rebuilt.
-**Why.** A fluent explanation of a deal that was never lost is worse than no explanation.
+**Decision.** Lead levels and outcomes use no AI. Models are trained only on data whose outcomes are settled from
+contracts; the earlier LLM analysis was switched off while the settlement rules were rebuilt.
+**Why.** A model trained on wrong labels learns the wrong lesson, confidently.
 
 ## 6. Mask before the model, cap before the bill
 **Decision.** One AI gateway: IDs, e-mails and long numbers masked; JSON-only answers validated; daily and monthly
