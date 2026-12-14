@@ -1,14 +1,14 @@
 # Sales Conversation Data & Model Training
 
-**Case study** · sole engineer · October 2026 – present · **in progress** · Python / FastAPI / PostgreSQL / OpenAI
+**Case study** · sole engineer · October – December 2026 · **in progress** · Python / FastAPI / PostgreSQL / OpenAI
 
-A UAE car-rental group runs its sales on WhatsApp (through respond.io). This project turns those conversations into a
+Faster Rent a Car, a UAE car-rental group, runs its sales on WhatsApp (through respond.io). This project turns those conversations into a
 **clean, verified, privacy-safe dataset for training multilingual (Arabic/English) customer-facing AI models**, and it
 starts from one principle: a model trained on wrong labels learns the wrong lesson, so the data has to tell the truth
 before any model sees it.
 
-> This repository is a write-up plus a small clean-room demo. The production code belongs to my employer and is not
-> published; the employer is not named; every number below was measured from the production repository or a dated
+> This repository is a write-up plus a small clean-room demo. The production code belongs to my employer, Faster Rent a Car, and is not
+> published; every number below was measured from the production repository or a dated
 > internal report. No model has been trained yet, and the project is described as such.
 
 ---
@@ -18,7 +18,7 @@ before any model sees it.
 1. **Verified outcomes.** Every enquiry carries the outcome that really happened, proved by a rental contract, not
    by a salesperson's note or a CRM stage.
 2. **A clean dataset.** The full conversation archive, de-duplicated and stripped of system and template noise.
-3. **Privacy first.** Names, phone numbers and IDs are masked before any model sees a message.
+3. **Privacy first.** Phone numbers, e-mails, IDs, long numbers and links are masked before any model sees a message.
 4. **Model-ready.** Conversations in a training format with labels, ready to train and evaluate customer-facing models.
 
 ## Step 1: a verified data foundation
@@ -54,7 +54,7 @@ The last row decides which signals can be trusted as labels and which cannot.
 - **Collected and verified** the full sales archive: about **2.4 million messages** in about **36,000 conversations**,
   2022 to 2026.
 - **Cleaned and de-duplicated** it, and removed system and template messages that would teach a model nothing.
-- **Masked personal data** (names, phone numbers, IDs) before any model sees the text.
+- **Masked personal data** (phone numbers, e-mails, IDs, long numbers, links) before any model sees the text.
 - **Converted** the conversations to a training format and started labelling, with outcomes taken from the verified
   foundation rather than from claims.
 
