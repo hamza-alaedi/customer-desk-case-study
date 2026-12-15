@@ -1,8 +1,8 @@
 """Settle six synthetic deals and print outcomes, proof, evidence, the verification queue and a metric with proof."""
-from desk_demo.synthetic import CONTRACTS, DEALS, ERP_FRESH_UNTIL
+from desk_demo.synthetic import CONTRACTS, DEALS, OUTCOMES_FRESH_UNTIL
 from desk_demo.truth import settle, win_rate
 
-settled = [settle(d, CONTRACTS, ERP_FRESH_UNTIL) for d in DEALS]
+settled = [settle(d, CONTRACTS, OUTCOMES_FRESH_UNTIL) for d in DEALS]
 
 print(f"{'deal':<8} {'outcome':<11} {'proof':<7} {'level':<10} evidence")
 for s in settled:
@@ -14,5 +14,5 @@ for s in settled:
     for f in s.flags:
         print(f"  {s.deal_id}: {f}")
 
-m = win_rate(settled, as_of=ERP_FRESH_UNTIL)
+m = win_rate(settled, as_of=OUTCOMES_FRESH_UNTIL)
 print(f"\nWin rate {m.value:.0%}  (source: {m.source}; as of {m.as_of}; coverage {m.coverage:.0%}; e.g. {', '.join(m.sample_ids)})")

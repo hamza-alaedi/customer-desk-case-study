@@ -1,6 +1,6 @@
-"""The truth layer: settle sales enquiries from contracts, keep everything else as evidence, queue contradictions.
+"""The truth layer: settle sales enquiries from closed-deal records (contracts), keep everything else as evidence, queue contradictions.
 
-Clean-room demo for the Customer Desk case study. Synthetic data only.
+Clean-room demo for the Sales-Conversation Dataset case study. Synthetic data only.
 """
 from __future__ import annotations
 
@@ -53,7 +53,7 @@ class Settlement:
     proof: str | None                    # contract id or None
     level: str
     level_proof: dict[str, str]          # level -> message/contract id that proved it
-    evidence: list[tuple[str, str, bool]]  # (source, says, agrees_with_erp)
+    evidence: list[tuple[str, str, bool]]  # (source, says, agrees_with_record)
     flags: list[str] = field(default_factory=list)
 
 
@@ -84,8 +84,8 @@ def lead_levels(deal: Deal, contract: Contract | None) -> tuple[str, dict[str, s
     return level, proof
 
 
-def settle(deal: Deal, contracts: list[Contract], erp_fresh_until: date) -> Settlement:
-    """Outcome from contracts only. Lost needs fresh ERP data past the window; otherwise pending."""
+def settle(deal: Deal, contracts: list[Contract], outcomes_fresh_until: date) -> Settlement:
+    """Outcome from contracts only. Lost needs fresh outcome data past the window; otherwise pending."""
     mine = sorted((c for c in contracts if c.customer_id == deal.customer_id and in_window(deal, c)), key=lambda c: c.start)
     contract = mine[0] if mine else None
     customer_wrote = any(m.sender == "customer" for m in deal.messages)
@@ -94,14 +94,14 @@ def settle(deal: Deal, contracts: list[Contract], erp_fresh_until: date) -> Sett
         outcome = "won"
     elif not customer_wrote:
         outcome = "not_a_lead"                       # we wrote, they never answered
-    elif erp_fresh_until >= deal.opened + WIN_AFTER:
+    elif outcomes_fresh_until >= deal.opened + WIN_AFTER:
         outcome = "lost"
     else:
-        outcome = "pending"                          # the ERP has not caught up: unknown, not lost
+        outcome = "pending"                          # the outcome data has not caught up: unknown, not lost
 
     level, level_proof = lead_levels(deal, contract)
-    erp_says = "won" if contract else ("lost" if outcome == "lost" else None)
-    evidence = [(c.source, c.says, erp_says is not None and c.says == erp_says) for c in deal.claims]
+    record_says = "won" if contract else ("lost" if outcome == "lost" else None)
+    evidence = [(c.source, c.says, record_says is not None and c.says == record_says) for c in deal.claims]
     s = Settlement(deal.deal_id, outcome, contract.contract_id if contract else None, level, level_proof, evidence)
     s.flags = verification_flags(deal, s)
     return s
@@ -135,5 +135,5 @@ def win_rate(settlements: list[Settlement], as_of: date, sample: int = 3) -> Met
     leads = [s for s in settlements if s.outcome != "not_a_lead"]
     value = len(won) / len(decided) if decided else 0.0
     coverage = len(decided) / len(leads) if leads else 0.0
-    return Metric(round(value, 4), "ERP contracts (won) / ERP-fresh windows (lost)", as_of, round(coverage, 4),
+    return Metric(round(value, 4), "closed-deal records (won) / fresh outcome windows (lost)", as_of, round(coverage, 4),
                   tuple(s.deal_id for s in won[:sample]))

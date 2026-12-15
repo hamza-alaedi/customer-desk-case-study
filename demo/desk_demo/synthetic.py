@@ -17,7 +17,7 @@ DEALS = [
     # Sheet says won, but there is no contract: a claim, not a rental -> verification queue.
     Deal("deal-02", "cust-02", D, msgs(("customer", "Need a sedan"), ("staff", "Price 150/day"), ("customer", "ok")),
          claims=[Claim("sales_sheet", "won")]),
-    # No contract and the ERP is fresh past the window: lost.
+    # No contract and the outcome data is fresh past the window: lost.
     Deal("deal-03", "cust-03", D, msgs(("customer", "How much for a month?"), ("staff", "Price 4,000"),
                                          ("customer", "Too expensive"))),
     # We wrote first and the person never answered: not a lead.
@@ -37,4 +37,4 @@ CONTRACTS = [
     Contract("C-1004", "cust-03", "hire", date(2026, 12, 20)),  # same customer, far outside the window: not this deal
 ]
 
-ERP_FRESH_UNTIL = date(2026, 11, 30)
+OUTCOMES_FRESH_UNTIL = date(2026, 11, 30)
