@@ -1,6 +1,6 @@
 # Sales Conversation Data & Model Training
 
-**Case study** · sole engineer · October – December 2026 · **in progress** · Python / FastAPI / PostgreSQL / OpenAI
+**Case study** · sole engineer · October – December 2026 · **stopped when my contract ended (9 Dec 2026)** · Python / FastAPI / PostgreSQL / OpenAI
 
 Faster Rent a Car, a UAE car-rental group, runs its sales on WhatsApp (through respond.io). This project turns those conversations into a
 **clean, verified, privacy-safe dataset for training multilingual (Arabic/English) customer-facing AI models**, and it
@@ -9,7 +9,8 @@ before any model sees it.
 
 > This repository is a write-up plus a small clean-room demo. The production code belongs to my employer, Faster Rent a Car, and is not
 > published; every number below was measured from the production repository or a dated
-> internal report. No model has been trained yet, and the project is described as such.
+> internal report. The work stopped at the data stage when my contract ended on 9 Dec 2026; no model was trained,
+> and the project is described as such.
 
 ---
 
@@ -19,7 +20,8 @@ before any model sees it.
    by a salesperson's note or a CRM stage.
 2. **A clean dataset.** The full conversation archive, de-duplicated and stripped of system and template noise.
 3. **Privacy first.** Phone numbers, e-mails, IDs, long numbers and links are masked before any model sees a message.
-4. **Model-ready.** Conversations in a training format with labels, ready to train and evaluate customer-facing models.
+4. **A training format.** Conversations in a training format with labels, for training and evaluating customer-facing
+   models (the work stopped before this was finished; see Step 2).
 
 ## Step 1: a verified data foundation
 
@@ -49,7 +51,7 @@ numbers looked good and were partly wrong. So the foundation was rebuilt around 
 
 The last row decides which signals can be trusted as labels and which cannot.
 
-## Step 2: the training dataset (in progress)
+## Step 2: the training dataset (stopped 9 Dec 2026)
 
 - **Collected and verified** the full sales archive: about **2.4 million messages** in about **36,000 conversations**,
   2022 to 2026.
@@ -58,14 +60,15 @@ The last row decides which signals can be trusted as labels and which cannot.
 - **Converted** the conversations to a training format and started labelling, with outcomes taken from the verified
   foundation rather than from claims.
 
-**Next:** a held-out evaluation set first, then training and evaluating the first models against it.
+**Where it stopped:** the work ended with my contract on 9 Dec 2026, at this stage. The planned next steps (a held-out
+evaluation set, then training and evaluating the first models) were not started, and no model was trained.
 
 ## What came before: an LLM analysis pipeline, governed and paused
 
 An earlier pipeline read each conversation with `gpt-5-mini` (structured findings, each citing the message ids it
 rested on) through one gateway: JSON-only validated answers, personal data masked before the model, hard daily and
 monthly spend caps with a per-call reserve, and a cost ledger per model and purpose, at about **USD 0.015 per
-conversation analysed**. It was switched off in November 2026: an analysis is only as good as the outcomes under it,
+deal analysed**. It was switched off in November 2026: an analysis is only as good as the outcomes under it,
 and the effort moved to making the data itself trustworthy.
 
 ## Architecture
